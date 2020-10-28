@@ -1,5 +1,3 @@
-# infra
-
 ## hardware
 - 1x$5/month VPS (1CPU, 2gb ram, 50gb ssd)
 - Arch Linux
