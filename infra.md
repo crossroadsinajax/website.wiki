@@ -3,9 +3,12 @@
 - Arch Linux
 - health dashboard: https://p.datadoghq.com/sb/0aa0fbdbd-3951b3e7fb934aa9df7ec6f1332108f2
 
+## docker swarm
 
 ## docker registry
+In order to support the docker swarm a registry is required.
 
+- https://docs.docker.com/registry/
 - hosted at https://registry.crossroadsajax.church
 
 ### set-up
@@ -49,7 +52,10 @@ python -m http.server 7999 --directory /tmp/test
 
 
 
+
+
 ### references
-- https://gist.github.com/PieterScheffers/63e4c2fd5553af8a35101b5e868a811e
 - https://certbot.eff.org/docs/using.html#certbot-commands
 - https://wiki.archlinux.org/index.php/Certbot
+- https://docs.docker.com/registry/deploying
+- https://gist.github.com/u1i/1ec704b5c099b407875128fe0b864735
