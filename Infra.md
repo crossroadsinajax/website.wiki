@@ -1,0 +1,57 @@
+# infra
+
+## hardware
+- 1x$5/month VPS (1CPU, 2gb ram, 50gb ssd)
+- Arch Linux
+- health dashboard: https://p.datadoghq.com/sb/0aa0fbdbd-3951b3e7fb934aa9df7ec6f1332108f2
+
+
+## docker registry
+
+- hosted at https://registry.crossroadsajax.church
+
+### set-up
+
+- Create a new A-record for registry.crossroadsajax.church
+- Edit the nginx configuration to handle the subdomain
+
+```bash
+sudo vim /etc/nginx/nginx.conf
+```
+```nginx
+http {
+    server {
+         server_name registry.crossroadsajax.church;  # this probably has to come before the crossroadsajax.church entry
+         location / {
+              proxy_pass http://localhost:7999;
+         }
+    }
+}
+```
+
+- restart nginx
+
+```bash
+sudo systemctl restart nginx.service
+```
+
+- generate https/tls certificates for the subdomain and update the nginx config
+
+```bash
+sudo certbot --nginx
+```
+
+- test that nginx is working correctly by starting up a basic server on port 7999
+
+```bash
+mkdir /tmp/test
+python -m http.server 7999 --directory /tmp/test
+# navigate to https://registry.crossroadsajax.church/ and check that the server is accessible
+```
+
+
+
+### references
+- https://gist.github.com/PieterScheffers/63e4c2fd5553af8a35101b5e868a811e
+- https://certbot.eff.org/docs/using.html#certbot-commands
+- https://wiki.archlinux.org/index.php/Certbot
