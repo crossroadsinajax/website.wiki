@@ -1,1 +1,1 @@
-Welcome to the website wiki!
+- [infra](https://github.com/crossroadsinajax/website/wiki/home)
