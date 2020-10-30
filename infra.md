@@ -3,6 +3,28 @@
 - Arch Linux
 - health dashboard: https://p.datadoghq.com/sb/0aa0fbdbd-3951b3e7fb934aa9df7ec6f1332108f2
 
+```
+                   -`
+                  .o+`                 cia-1
+                 `ooo/                 OS: Arch Linux
+                `+oooo:                Kernel: x86_64 Linux 5.9.1-arch1-1
+               `+oooooo:               Uptime: 1d 20h 9m
+               -+oooooo+:              Packages: 377
+             `/:-:++oooo+:             Shell: zsh 5.8
+            `/++++/+++++++:            Disk: 19G / 21G (94%)
+           `/++++++++++++++:           CPU: Intel Core (Haswell, no TSX) @ 2.095GHz
+          `/+++ooooooooooooo/`         GPU: Cirrus Logic GD 5446
+         ./ooosssso++osssssso+`        RAM: 528MiB / 1935MiB
+        .oossssso-````/ossssss+`
+       -osssssso.      :ssssssso.
+      :osssssss/        osssso+++.
+     /ossssssss/        +ssssooo/-
+   `/ossssso+/:-        -:/+osssso+-
+  `+sso+:-`                 `.-/+oso:
+ `++:.                           `-/+/
+ .`                                 `/
+```
+
 ## nginx (on the host)
 nginx is used on the host to multiplex between the prod and staging apps as well as manage ssl support using certbot.
 
@@ -112,3 +134,28 @@ python -m http.server 7999 --directory /tmp/test
 - https://docs.docker.com/registry/deploying/#deploy-your-registry-using-a-compose-file
 - https://gist.github.com/u1i/1ec704b5c099b407875128fe0b864735
 - https://docs.github.com/en/free-pro-team@latest/actions/guides/publishing-docker-images
+
+
+# help
+
+## i'm running out of disk space
+
+This is probably due to docker left-overs
+
+```bash
+docker system df
+```
+
+will print out usage and how much space is reclaimable
+
+```bash
+docker prune
+```
+
+Some space might also be taken up by old arch packages. `pacman` does not delete older packages so that they can be rolled back if need-be. To clean up the pacman cache:
+
+```
+pacman -Sc
+```
+
+
