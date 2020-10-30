@@ -3,7 +3,44 @@
 - Arch Linux
 - health dashboard: https://p.datadoghq.com/sb/0aa0fbdbd-3951b3e7fb934aa9df7ec6f1332108f2
 
+## nginx (on the host)
+nginx is used on the host to multiplex between the prod and staging apps as well as manage ssl support using certbot.
+
+### certbot
+
 ## docker swarm
+
+[docker swarm](https://docs.docker.com/engine/swarm/) is used to orchestrate the app.
+
+## secrets
+Secrets are managed with [docker secrets](https://docs.docker.com/engine/swarm/secrets/). Secrets have to be created on a manager node in the swarm.
+
+To create a secret:
+
+```bash
+docker secret create django_secret -
+# or from a secret stored in a file
+cat django_secret.txt | docker secret create django_secret - 
+```
+
+Note that secrets are not and can not be stored in environment variables.
+
+To access a secret a service must list it in its docker-compose definition.
+```yaml
+services:
+  app:
+    secrets:
+      - django_secret
+
+secrets:
+  django_secret:
+    external: true  # created with docker secrete
+    # or
+    file: ./django_secret.txt  # must be available on the host
+```
+
+This will mount the secret as a file at `/run/secrets/django_secret`.
+
 
 ## docker registry
 In order to support the docker swarm a registry is required.
