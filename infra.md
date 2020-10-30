@@ -12,6 +12,10 @@ nginx is used on the host to multiplex between the prod and staging apps as well
 
 [docker swarm](https://docs.docker.com/engine/swarm/) is used to orchestrate the app.
 
+### registry
+
+### deploying
+
 ## secrets
 Secrets are managed with [docker secrets](https://docs.docker.com/engine/swarm/secrets/). Secrets have to be created on a manager node in the swarm.
 
@@ -25,7 +29,8 @@ cat django_secret.txt | docker secret create django_secret -
 
 Note that secrets are not and can not be stored in environment variables.
 
-To access a secret a service must list it in its docker-compose definition.
+A service must list a secret in its definition in order to access it.
+
 ```yaml
 services:
   app:
