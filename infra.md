@@ -174,7 +174,7 @@ Fortunately the app can still be deployed quite easily manually in the event tha
 ssh crossroadsajax.church
 cd prod
 # git clone from a mirror or scp/rsync the code to the server into the prod directory
-docker-compose up -d -f docker-compose.yml -f docker-compose.prod.yml
+docker-compose up -d -f docker-compose.yml -f prod.yml
 ```
 
 ## the new release is broken
@@ -184,5 +184,5 @@ docker swarm has a [rollback feature](https://docs.docker.com/engine/reference/c
 Yeah this might be a race condition with uploading the package to the registry. An update can be triggered with
 
 ```bash
-DOCKER_HOST=ssh://kyle@crossroadsajax.church docker stack deploy -c docker-compose.yml -c docker-compose.prod.yml --with-registry-auth prod
+DOCKER_HOST=ssh://kyle@crossroadsajax.church docker stack deploy -c docker-compose.yml -c prod.yml --with-registry-auth prod
 ```
