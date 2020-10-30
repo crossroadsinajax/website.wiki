@@ -8,6 +8,19 @@ nginx is used on the host to multiplex between the prod and staging apps as well
 
 ### certbot
 
+
+## static files
+Static file serving is a bit tricky because they are handled differently in dev than they are in staging/prod. The Django dev server will serve static assets for convenience (so they don't have to be re-collected every time).
+
+In prod it's not desirable for Django to be managing the assets. They are built using
+```bash
+python manage.py collectstatic
+```
+which will build and store the assets to the `./static` directory of the project. This is run when building the docker image so the assets are baked into the container. These are then served with an nginx container.
+
+This also means that there are different nginx configurations between dev and prod. The dev nginx does not have to deal at all with static files and the prod nginx does.
+
+
 ## docker swarm
 
 [docker swarm](https://docs.docker.com/engine/swarm/) is used to orchestrate the app.
