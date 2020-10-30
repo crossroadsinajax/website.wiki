@@ -1,5 +1,5 @@
 ## hardware
-- 1x$5/month VPS (1CPU, 2gb ram, 50gb ssd)
+- 1x$5/month VPS (1CPU, 2gb ram, 20gb ssd)
 - Arch Linux
 - health dashboard: https://p.datadoghq.com/sb/0aa0fbdbd-3951b3e7fb934aa9df7ec6f1332108f2
 
