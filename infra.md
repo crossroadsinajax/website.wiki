@@ -179,3 +179,10 @@ docker-compose up -d -f docker-compose.yml -f docker-compose.prod.yml
 
 ## the new release is broken
 docker swarm has a [rollback feature](https://docs.docker.com/engine/reference/commandline/service_rollback/).
+
+## the app didn't update for some reason
+Yeah this might be a race condition with uploading the package to the registry. An update can be triggered with
+
+```bash
+DOCKER_HOST=ssh://kyle@crossroadsajax.church docker stack deploy -c docker-compose.yml -c docker-compose.prod.yml --with-registry-auth prod
+```
