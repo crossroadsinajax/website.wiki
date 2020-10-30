@@ -25,11 +25,18 @@
  .`                                 `/
 ```
 
-## nginx (on the host)
+## host setup
+
+### user configuration
+TODO
+
+### nginx (on the host)
 nginx is used on the host to multiplex between the prod and staging apps as well as manage ssl support using certbot.
 
-### certbot
+#### certbot
 
+### data
+The app currently requires a working directory on the host to store data. The data consists of a database file (`db.sqlite3`) and a `media` directory to store user uploaded content.
 
 ## static files
 Static file serving is a bit tricky because they are handled differently in dev than they are in staging/prod. The Django dev server will serve static assets for convenience (so they don't have to be re-collected every time).
