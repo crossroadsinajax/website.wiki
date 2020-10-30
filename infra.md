@@ -166,4 +166,16 @@ Some space might also be taken up by old arch packages. `pacman` does not delete
 pacman -Sc
 ```
 
+## github is down
 
+Fortunately the app can still be deployed quite easily manually in the event that github does down. Since the apps are defined in docker-compose files, docker-compose can be used to run the app in prod.
+
+```
+ssh crossroadsajax.church
+cd prod
+# git clone from a mirror or scp/rsync the code to the server into the prod directory
+docker-compose up -d -f docker-compose.yml -f docker-compose.prod.yml
+```
+
+## the new release is broken
+docker swarm has a [rollback feature](https://docs.docker.com/engine/reference/commandline/service_rollback/).
