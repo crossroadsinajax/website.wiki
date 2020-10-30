@@ -55,6 +55,7 @@ This also means that there are different nginx configurations between dev and pr
 [docker swarm](https://docs.docker.com/engine/swarm/) is used to orchestrate the app.
 
 ### registry
+A service has to be published to a registry for swarm workers to pull down. Originally github packages were being used but due to https://github.com/moby/moby/issues/34153 the switch was made to the new github container registry (ghcr).
 
 ### deploying
 
