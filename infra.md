@@ -157,7 +157,7 @@ docker system df
 will print out usage and how much space is reclaimable
 
 ```bash
-docker prune
+docker system prune
 ```
 
 Some space might also be taken up by old arch packages. `pacman` does not delete older packages so that they can be rolled back if need-be. To clean up the pacman cache:
