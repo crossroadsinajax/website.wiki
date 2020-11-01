@@ -25,6 +25,9 @@
  .`                                 `/
 ```
 
+## nameservers
+TODO
+
 ## host setup
 
 ### user configuration
