@@ -189,3 +189,17 @@ Yeah this might be a race condition with uploading the package to the registry. 
 ```bash
 DOCKER_HOST=ssh://kyle@crossroadsajax.church docker stack deploy -c docker-compose.yml -c prod.yml --with-registry-auth prod
 ```
+
+## how to get a shell into the running app containers
+
+```sh
+docker ps
+CONTAINER ID        IMAGE                                            COMMAND                  CREATED             STATUS                  PORTS                NAMES
+8cf8163a3eb3        ghcr.io/crossroadsinajax/app:staging             "sh -c 'python manag…"   12 hours ago        Up 12 hours                                  staging_app.1.v2wkirsjrp60juy0ozi4e6dlf
+```
+
+```sh
+docker exec -it 8cf8163a3eb3 fish
+Welcome to fish, the friendly interactive shell
+root@8cf8163a3eb3 /app# 
+```
