@@ -36,6 +36,12 @@ TODO
 ### nginx (on the host)
 nginx is used on the host to multiplex between the prod and staging apps as well as manage ssl support using certbot.
 
+#### viewing logs
+
+```bash
+sudo systemctl status nginx.service
+```
+
 #### certbot
 
 ### data
@@ -146,17 +152,9 @@ python -m http.server 7999 --directory /tmp/test
 - https://gist.github.com/u1i/1ec704b5c099b407875128fe0b864735
 - https://docs.github.com/en/free-pro-team@latest/actions/guides/publishing-docker-images
 
-# nginx (on host)
+## help
 
-## viewing logs
-
-```
-sudo systemctl status nginx.service
-```
-
-# help
-
-## i'm running out of disk space
+### i'm running out of disk space
 
 This is probably due to docker left-overs
 
@@ -176,7 +174,7 @@ Some space might also be taken up by old arch packages. `pacman` does not delete
 pacman -Sc
 ```
 
-## github is down
+### github is down
 
 Fortunately the app can still be deployed quite easily manually in the event that github does down. Since the apps are defined in docker-compose files, docker-compose can be used to run the app in prod.
 
@@ -187,7 +185,7 @@ cd prod
 docker-compose up -d -f docker-compose.yml -f prod.yml
 ```
 
-## the new release is broken
+### the new release is broken
 docker swarm has a [rollback feature](https://docs.docker.com/engine/reference/commandline/service_rollback/).
 
 ## the app didn't update for some reason
@@ -197,7 +195,7 @@ Yeah this might be a race condition with uploading the package to the registry. 
 DOCKER_HOST=ssh://kyle@crossroadsajax.church docker stack deploy -c docker-compose.yml -c prod.yml --with-registry-auth prod
 ```
 
-## how to get a shell into the running app containers
+### how to get a shell into the running app containers
 
 ```sh
 $ docker ps
