@@ -146,6 +146,13 @@ python -m http.server 7999 --directory /tmp/test
 - https://gist.github.com/u1i/1ec704b5c099b407875128fe0b864735
 - https://docs.github.com/en/free-pro-team@latest/actions/guides/publishing-docker-images
 
+# nginx (on host)
+
+## viewing logs
+
+```
+sudo systemctl status nginx.service
+```
 
 # help
 
