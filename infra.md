@@ -36,6 +36,15 @@ TODO
 ### nginx (on the host)
 nginx is used on the host to multiplex between the prod and staging apps as well as manage ssl support using certbot.
 
+#### log permissions
+
+For some reason nginx logs need a certain permission.
+
+```bash
+sudo chmod -R 766 /var/log/nginx/crossroadsajax.church
+```
+seems to do the trick
+
 #### viewing logs
 
 ```bash
