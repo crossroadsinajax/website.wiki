@@ -28,6 +28,14 @@
 ## nameservers
 TODO
 
+## https/ssl certificate management
+
+To renew the certs use `certbot`:
+
+```bash
+sudo certbot renew
+```
+
 ## host setup
 
 ### user configuration
