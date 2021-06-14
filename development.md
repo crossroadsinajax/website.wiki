@@ -9,7 +9,7 @@ No unit tests exist (yet). Instead, all testing is done using manual testing and
 
 - dump the data to json `python manage.py dumpdata > dump.json`
 - change out the database backend
-- `python manage.py syncdb`
+- `python manage.py makemigrations`
 - `python manage.py migrate`
 - `python manage.py loaddata dump.json`
 
