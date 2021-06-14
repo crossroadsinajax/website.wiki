@@ -4,6 +4,22 @@
 ## testing
 No unit tests exist (yet). Instead, all testing is done using manual testing and [Datadog Synthetics](https://docs.datadoghq.com/synthetics/) on both the prod and staging apps.
 
+## delete all connections to database
+
+```sql
+SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'crossroads';
+```
+
+## database configuration
+
+Django requires certain configurations else it will make queries each time to set it.
+
+```sql
+ALTER ROLE postgres SET client_encoding TO 'utf8';
+ALTER ROLE postgres SET default_transaction_isolation TO 'read committed';
+ALTER ROLE postgres SET timezone TO 'UTC';
+```
+
 ## clear database
 
 ```shell
