@@ -29,10 +29,16 @@ $ python manage.py reset_db
 
 ## migrating databases
 
-- dump the data to json `python manage.py dumpdata > dump.json`
+- dump the data to json `python manage.py dumpdata --natural-foreign > dump.json`
 - change out the database backend
-- `python manage.py makemigrations`
 - `python manage.py migrate`
+
+if this fails then in `python manage.py shell_plus` run:
+```python
+Page.objects.all().delete()
+from django.contrib.contenttypes.models import ContentType
+ContentType.objects.all().delete()
+```
 - `python manage.py loaddata dump.json`
 
 ## releasing
