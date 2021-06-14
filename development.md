@@ -36,6 +36,7 @@ django.db.utils.OperationalError: FATAL:  database "crossroads" does not exist
 
 `rm` the container and rebuild from the image
 
+- delete any old database files `rm -rf pg_data`
 - `docker ps -a`
 - `docker rm <image>`
 
