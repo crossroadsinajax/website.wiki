@@ -4,6 +4,12 @@
 ## testing
 No unit tests exist (yet). Instead, all testing is done using manual testing and [Datadog Synthetics](https://docs.datadoghq.com/synthetics/) on both the prod and staging apps.
 
+## clear database
+
+```shell
+$ python manage.py reset_db
+```
+
 
 ## migrating databases
 
