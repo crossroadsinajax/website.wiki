@@ -14,3 +14,31 @@ No unit tests exist (yet). Instead, all testing is done using manual testing and
 - `python manage.py loaddata dump.json`
 
 ## releasing
+
+
+## common errors
+
+
+### postgres database not found
+
+```
+...
+  File "/usr/local/lib/python3.9/site-packages/django/db/backends/postgresql/base.py", line 187, in get_new_connection
+    connection = Database.connect(**conn_params)
+  File "/usr/local/lib/python3.9/site-packages/psycopg2/__init__.py", line 127, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+django.db.utils.OperationalError: FATAL:  database "crossroads" does not exist
+```
+
+- https://github.com/docker-library/postgres/issues/203
+
+#### Solution
+
+`rm` the container and rebuild from the image
+
+- `docker ps -a`
+- `docker rm <image>`
+
+
+
+
