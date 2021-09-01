@@ -173,6 +173,8 @@ python -m http.server 7999 --directory /tmp/test
 
 ### i'm running out of disk space
 
+`ncdu` can be used to figure out where space is being used.
+
 This is probably due to docker left-overs
 
 ```bash
@@ -190,6 +192,14 @@ Some space might also be taken up by old arch packages. `pacman` does not delete
 ```
 pacman -Sc
 ```
+
+or used up by a bunch of logs
+
+```
+# clear out anything older than 2 days
+journalctl --vacuum-time=2d
+```
+
 
 ### github is down
 
