@@ -235,3 +235,10 @@ $ docker exec -it 8cf8163a3eb3 fish
 Welcome to fish, the friendly interactive shell
 root@8cf8163a3eb3 /app# 
 ```
+
+
+### backup
+
+```sh
+docker exec -i <db container hash> /bin/bash -c "PGPASSWORD=password pg_dump --username postgres crossroads" > dump.sql
+```
